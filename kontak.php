@@ -53,9 +53,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-// Ambil kategori untuk footer
-$query_kategori = "SELECT * FROM kategori ORDER BY nama_kategori";
-$result_kategori = mysqli_query($conn, $query_kategori);
+//  Ambil semua kategori untuk sidebar
+$query_all_kategori = "SELECT k.*, COUNT(b.id_berita) as jumlah_berita 
+                       FROM kategori k 
+                       LEFT JOIN berita b ON k.id_kategori = b.id_kategori AND b.status = 'publish' 
+                       GROUP BY k.id_kategori 
+                       ORDER BY k.nama_kategori";
+$result_all_kategori = mysqli_query($conn, $query_all_kategori);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -489,7 +493,7 @@ $result_kategori = mysqli_query($conn, $query_kategori);
                             Kategori
                         </a>
                         <ul class="dropdown-menu">
-                            <?php while($kategori = mysqli_fetch_assoc($result_kategori)): ?>
+                            <?php while($kategori = mysqli_fetch_assoc($result_all_kategori)): ?>
                             <li><a class="dropdown-item" href="kategori.php?id=<?php echo $kategori['id_kategori']; ?>">
                                 <?php echo htmlspecialchars($kategori['nama_kategori']); ?>
                             </a></li>
@@ -878,14 +882,19 @@ $result_kategori = mysqli_query($conn, $query_kategori);
                     <h5>Kategori Populer</h5>
                     <ul class="list-unstyled">
                         <?php 
-                        mysqli_data_seek($result_kategori, 0);
+                        mysqli_data_seek($result_all_kategori, 0);
                         $count = 0;
-                        while($kat = mysqli_fetch_assoc($result_kategori) && $count < 4): 
+                        while ($count < 4 && ($kat = mysqli_fetch_assoc($result_all_kategori))):
                             $count++;
                         ?>
-                        <li class="mb-2"><a href="kategori.php?id=<?php echo $kat['id_kategori']; ?>"><?php echo htmlspecialchars($kat['nama_kategori']); ?></a></li>
+                            <li class="mb-2">
+                                <a href="kategori.php?id=<?php echo $kat['id_kategori']; ?>">
+                                    <?php echo htmlspecialchars($kat['nama_kategori']); ?>
+                                </a>
+                            </li>
                         <?php endwhile; ?>
                     </ul>
+
                 </div>
                 <div class="col-lg-3 mb-4">
                     <h5>Kontak Kami</h5>

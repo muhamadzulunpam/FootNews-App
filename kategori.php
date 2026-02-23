@@ -97,6 +97,56 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
+        /* Style untuk form pencarian dengan icon di dalam */
+        .search-form {
+            position: relative;
+        }
+        .search-form .form-control {
+            padding-right: 40px; /* Memberi ruang untuk icon */
+            border-radius: 20px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s ease;
+            min-width: 250px;
+        }
+        .search-form .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(26, 115, 232, 0.25);
+            border-color: var(--primary-color);
+        }
+        .search-form .btn-search {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+        .search-form .btn-search:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Tombol Login di pojok kanan */
+        .login-button {
+            margin-left: 10px;
+        }
+        .btn-login {
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+            border: none;
+            color: white;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
+            color: white;
+        }
+        
         /* Category Header */
         .category-header {
             background: linear-gradient(135deg, var(--category-color), #0d47a1);
@@ -140,6 +190,10 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
         
         .stat-item {
             text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
         }
         
         .stat-number {
@@ -173,6 +227,10 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
             height: 200px;
             object-fit: cover;
             width: 100%;
+            transition: transform 0.5s ease;
+        }
+        .card-article:hover .article-img {
+            transform: scale(1.05);
         }
         
         .category-badge {
@@ -191,6 +249,7 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
             text-decoration: none;
             transition: color 0.3s;
             line-height: 1.4;
+            font-size: 1.1rem;
         }
         
         .article-title:hover {
@@ -439,6 +498,10 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
             .stat-number {
                 font-size: 1.5rem;
             }
+            
+            .search-form .form-control {
+                min-width: auto;
+            }
         }
     </style>
 </head>
@@ -480,13 +543,17 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
                         <a class="nav-link" href="kontak.php">Kontak</a>
                     </li>
                 </ul>
-                <div class="d-flex">
-                    <a href="admin/login.php" class="btn btn-outline-primary me-2">Login Admin</a>
-                    <form class="d-flex" action="cari.php" method="GET">
-                        <input class="form-control me-2" type="search" name="q" placeholder="Cari berita..." aria-label="Search">
-                        <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
-                    </form>
-                </div>
+                
+                <!-- Form Pencarian dengan Icon di Dalam -->
+                <form class="d-flex search-form" action="cari.php" method="GET">
+                    <input class="form-control" type="search" name="q" placeholder="Cari berita..." aria-label="Search">
+                    <button class="btn-search" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+
+                <!-- Tombol Login di pojok kanan -->
+                <a href="admin/login.php" class="btn btn-login login-button">
+                    <i class="fas fa-sign-in-alt me-1"></i>Login Admin
+                </a>
             </div>
         </div>
     </nav>
@@ -546,7 +613,7 @@ $result_all_kategori = mysqli_query($conn, $query_all_kategori);
                     ?>
                     <div class="col-md-6 col-lg-4 mb-4">
                         <div class="card card-article h-100">
-                            <div class="position-relative">
+                            <div class="position-relative overflow-hidden">
                                 <?php 
                                 $gambar_path = 'assets/' . $berita['gambar'];
                                 $gambar_url = file_exists($gambar_path) ? $gambar_path : 'https://via.placeholder.com/800x450/1a73e8/ffffff?text=FootNews';

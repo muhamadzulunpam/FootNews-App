@@ -61,6 +61,37 @@ $result_kategori = mysqli_query($conn, $query_kategori);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
+        /* Style untuk form pencarian dengan icon di dalam */
+        .search-form {
+            position: relative;
+        }
+        .search-form .form-control {
+            padding-right: 40px; /* Memberi ruang untuk icon */
+            border-radius: 20px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s ease;
+        }
+        .search-form .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(26, 115, 232, 0.25);
+            border-color: var(--primary-color);
+        }
+        .search-form .btn-search {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+        .search-form .btn-search:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
         .hero-section {
             background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
             background-size: cover;
@@ -70,11 +101,14 @@ $result_kategori = mysqli_query($conn, $query_kategori);
             margin-bottom: 40px;
         }
         
+        /* Card Artikel */
         .card-article {
             transition: transform 0.3s, box-shadow 0.3s;
             height: 100%;
             border: none;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 15px;
+            overflow: hidden;
         }
         
         .card-article:hover {
@@ -85,6 +119,10 @@ $result_kategori = mysqli_query($conn, $query_kategori);
         .article-img {
             height: 200px;
             object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .card-article:hover .article-img {
+            transform: scale(1.05);
         }
         
         .category-badge {
@@ -217,6 +255,21 @@ $result_kategori = mysqli_query($conn, $query_kategori);
         .views-count i {
             color: var(--accent-color);
         }
+
+        /* Tombol Login di pojok kanan */
+        .login-button {
+            margin-left: 10px;
+        }
+        .btn-login {
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
         
         @media (max-width: 768px) {
             .hero-section {
@@ -261,13 +314,17 @@ $result_kategori = mysqli_query($conn, $query_kategori);
                         <a class="nav-link" href="kontak.php">Kontak</a>
                     </li>
                 </ul>
-                <div class="d-flex">
-                    <a href="admin/login.php" class="btn btn-outline-primary me-2">Login Admin</a>
-                    <form class="d-flex" action="cari.php" method="GET">
-                        <input class="form-control me-2" type="search" name="q" placeholder="Cari berita..." aria-label="Search">
-                        <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
-                    </form>
-                </div>
+                
+                <!-- Form Pencarian dengan Icon di Dalam -->
+                <form class="d-flex search-form me-2" action="cari.php" method="GET">
+                    <input class="form-control" type="search" name="q" placeholder="Cari berita..." aria-label="Search">
+                    <button class="btn-search" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+
+                <!-- Tombol Login di pojok kanan -->
+                <a href="admin/login.php" class="btn btn-primary btn-login login-button">
+                    <i class="fas fa-sign-in-alt me-1"></i>Login
+                </a>
             </div>
         </div>
     </nav>
@@ -298,7 +355,7 @@ $result_kategori = mysqli_query($conn, $query_kategori);
                     ?>
                     <div class="col-md-6 mb-4">
                         <div class="card card-article h-100">
-                            <div class="position-relative">
+                            <div class="position-relative overflow-hidden">
                                 <img src="assets/<?php echo $berita['gambar']; ?>" class="card-img-top article-img" alt="<?php echo $berita['judul']; ?>">
                                 <div class="position-absolute top-0 start-0 m-3">
                                     <span class="category-badge"><?php echo $berita['nama_kategori']; ?></span>
